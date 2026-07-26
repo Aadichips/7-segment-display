@@ -1,0 +1,9 @@
+"./clockupdate.obj"
+"./lab3_main.obj"
+"./seg7digit.obj"
+"./seg7raw.obj"
+"./tm4c123gh6pm_startup_ccs.obj"
+"../tm4c123gh6pm.cmd"
+-llibc.a
+-l"C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib"
+-l"C:/Users/aadic/Downloads/ECE266_Labs/Util/Debug/Util.lib"

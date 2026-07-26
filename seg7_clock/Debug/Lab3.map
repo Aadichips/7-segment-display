@@ -1,0 +1,732 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.7                     
+******************************************************************************
+>> Linked Fri Feb 27 14:01:23 2026
+
+OUTPUT FILE NAME:   <Lab3.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003b05
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00040000  00004438  0003bbc8  R  X
+  SRAM                  20000000   00008000  000017d4  0000682c  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00004438   00004438    r-x
+  00000000    00000000    0000026c   0000026c    r-- .intvecs
+  0000026c    0000026c    00003cd4   00003cd4    r-x .text
+  00003f40    00003f40    00000448   00000448    r-- .const
+  00004388    00004388    000000b0   000000b0    r-- .cinit
+20000000    20000000    000017d8   00000000    rw-
+  20000000    20000000    0000026c   00000000    rw- .vtable
+  20000270    20000270    00000800   00000000    rw- .stack
+  20000a70    20000a70    00000800   00000000    rw- .sysmem
+  20001270    20001270    00000364   00000000    rw- .bss
+  200015d4    200015d4    00000204   00000000    rw- .data
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    0000026c     
+                  00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
+
+.text      0    0000026c    00003cd4     
+                  0000026c    00000a4e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
+                  00000cba    00000002                                   : _lock.c.obj (.text:_nop)
+                  00000cbc    00000470     Util.lib : event.obj (.text)
+                  0000112c    00000270     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  0000139c    000001fc     seg7raw.obj (.text)
+                  00001598    000001d0     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_g)
+                  00001768    000001b6                                   : fd_add_t2.asm.obj (.text)
+                  0000191e    00000002                                   : div0.asm.obj (.text)
+                  00001920    00000198     Util.lib : pushbutton.obj (.text)
+                  00001ab8    0000016c     driverlib.lib : gpio.obj (.text:GPIOPadConfigSet)
+                  00001c24    0000013c     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  00001d60    00000136                                   : fd_div_t2.asm.obj (.text)
+                  00001e96    00000002     --HOLE-- [fill = 0]
+                  00001e98    00000124                                   : _printfi.c.obj (.text:fcvt)
+                  00001fbc    00000118     driverlib.lib : sysctl.obj (.text:SysCtlClockGet)
+                  000020d4    00000114     rtsv7M4_T_le_v4SPD16_eabi.lib : fputs.c.obj (.text:fputs)
+                  000021e8    00000110                                   : s_scalbn.c.obj (.text:scalbn)
+                  000022f8    00000100                                   : memory.c.obj (.text:aligned_alloc)
+                  000023f8    000000fc                                   : fd_mul_t2.asm.obj (.text)
+                  000024f4    000000f4     driverlib.lib : sysctl.obj (.text:SysCtlClockSet)
+                  000025e8    000000e4     rtsv7M4_T_le_v4SPD16_eabi.lib : memory.c.obj (.text:free)
+                  000026cc    000000dc                                   : setvbuf.c.obj (.text:setvbuf)
+                  000027a8    000000d4     lab3_main.obj (.text)
+                  0000287c    000000c8     Util.lib : uart.obj (.text)
+                  00002944    000000c0              : launchpad.obj (.text)
+                  00002a04    000000b1     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ltostr)
+                  00002ab5    00000001     --HOLE-- [fill = 0]
+                  00002ab6    0000009c                                   : memcpy_t2.asm.obj (.text)
+                  00002b52    00000096                                   : ull_div_t2.asm.obj (.text)
+                  00002be8    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
+                  00002c6e    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
+                  00002cf4    00000084     Util.lib : led.obj (.text)
+                  00002d78    0000007c     rtsv7M4_T_le_v4SPD16_eabi.lib : fflush.c.obj (.text:fflush)
+                  00002df4    0000007a                                   : memset_t2.asm.obj (.text)
+                  00002e6e    00000002     --HOLE-- [fill = 0]
+                  00002e70    00000076     clockupdate.obj (.text)
+                  00002ee6    00000002     --HOLE-- [fill = 0]
+                  00002ee8    00000074     rtsv7M4_T_le_v4SPD16_eabi.lib : fclose.c.obj (.text:__TI_closefile)
+                  00002f5c    00000070                                   : memory.c.obj (.text:split)
+                  00002fcc    0000006e                                   : _printfi.c.obj (.text:_mcpy)
+                  0000303a    00000002     --HOLE-- [fill = 0]
+                  0000303c    0000006c                                   : hostrename.c.obj (.text:HOSTrename)
+                  000030a8    00000068                                   : hostlseek.c.obj (.text:HOSTlseek)
+                  00003110    00000068     driverlib.lib : interrupt.obj (.text:IntEnable)
+                  00003178    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  000031e0    00000068     seg7digit.obj (.text)
+                  00003248    00000064     rtsv7M4_T_le_v4SPD16_eabi.lib : s_frexp.c.obj (.text:frexp)
+                  000032ac    00000064                                   : fseek.c.obj (.text:fseek)
+                  00003310    00000062                                   : _io_perm.c.obj (.text:__TI_wrt_ok)
+                  00003372    00000002     --HOLE-- [fill = 0]
+                  00003374    00000060                                   : hostopen.c.obj (.text:HOSTopen)
+                  000033d4    0000005c                                   : close.c.obj (.text:close)
+                  00003430    00000058     driverlib.lib : gpio.obj (.text:GPIOIntTypeSet)
+                  00003488    00000058     rtsv7M4_T_le_v4SPD16_eabi.lib : hostread.c.obj (.text:HOSTread)
+                  000034e0    00000058                                   : hostwrite.c.obj (.text:HOSTwrite)
+                  00003538    00000056                                   : _printfi.c.obj (.text:_pconv_f)
+                  0000358e    00000054                                   : _ltoa.c.obj (.text:__TI_ltoa)
+                  000035e2    00000052                                   : _printfi.c.obj (.text:_ecpy)
+                  00003634    0000004c     driverlib.lib : gpio.obj (.text:GPIOPinConfigure)
+                  00003680    0000004c     rtsv7M4_T_le_v4SPD16_eabi.lib : fflush.c.obj (.text:__TI_doflush)
+                  000036cc    0000004c                                   : atoi.c.obj (.text:atoi)
+                  00003718    00000048                                   : exit.c.obj (.text:exit)
+                  00003760    00000048                                   : fd_toi_t2.asm.obj (.text)
+                  000037a8    00000046     driverlib.lib : uart.obj (.text:UARTConfigSetExpClk)
+                  000037ee    00000002     --HOLE-- [fill = 0]
+                  000037f0    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : hostclose.c.obj (.text:HOSTclose)
+                  00003834    00000044                                   : hostunlink.c.obj (.text:HOSTunlink)
+                  00003878    00000044     driverlib.lib : gpio.obj (.text:_GPIOIntNumberGet)
+                  000038bc    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00003900    00000044                                   : getdevice.c.obj (.text:getdevice)
+                  00003944    00000040                                   : vsnprintf.c.obj (.text:vsnprintf)
+                  00003984    0000003e                                   : _printfi.c.obj (.text:_fcpy)
+                  000039c2    00000002     --HOLE-- [fill = 0]
+                  000039c4    00000038                                   : trgmsg.c.obj (.text:__TI_writemsg)
+                  000039fc    00000036                                   : strncpy.c.obj (.text:strncpy)
+                  00003a32    00000002     --HOLE-- [fill = 0]
+                  00003a34    00000034     driverlib.lib : interrupt.obj (.text:IntRegister)
+                  00003a68    00000034                   : sysctl.obj (.text:SysCtlPeripheralEnable)
+                  00003a9c    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : fopen.c.obj (.text:__TI_cleanup)
+                  00003ad0    00000034                                   : trgmsg.c.obj (.text:__TI_readmsg)
+                  00003b04    00000034                                   : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  00003b38    00000030                                   : vsnprintf.c.obj (.text:_outs)
+                  00003b68    00000030                                   : getdevice.c.obj (.text:finddevice)
+                  00003b98    0000002e                                   : i_tofd_t2.asm.obj (.text)
+                  00003bc6    0000002c     driverlib.lib : gpio.obj (.text:GPIODirModeSet)
+                  00003bf2    00000002     --HOLE-- [fill = 0]
+                  00003bf4    0000002c     rtsv7M4_T_le_v4SPD16_eabi.lib : unlink.c.obj (.text:unlink)
+                  00003c20    00000028                                   : memory.c.obj (.text:free_list_insert)
+                  00003c48    00000028                                   : lseek.c.obj (.text:lseek)
+                  00003c70    00000028                                   : write.c.obj (.text:write)
+                  00003c98    00000024     driverlib.lib : interrupt.obj (.text:IntPrioritySet)
+                  00003cbc    00000020                   : uart.obj (.text:UARTDisable)
+                  00003cdc    00000020     rtsv7M4_T_le_v4SPD16_eabi.lib : memchr.c.obj (.text:memchr)
+                  00003cfc    0000001c     driverlib.lib : systick.obj (.text:SysTickIntRegister)
+                  00003d18    0000001c     rtsv7M4_T_le_v4SPD16_eabi.lib : assert.c.obj (.text:_abort_msg)
+                  00003d34    0000001c                                   : memory.c.obj (.text:free_list_remove)
+                  00003d50    0000001c                                   : memccpy.c.obj (.text:memccpy)
+                  00003d6c    0000001a     driverlib.lib : gpio.obj (.text:GPIOPinTypeGPIOOutput)
+                  00003d86    0000001a     rtsv7M4_T_le_v4SPD16_eabi.lib : s_copysign.c.obj (.text:copysign)
+                  00003da0    00000018     driverlib.lib : gpio.obj (.text:GPIOIntRegister)
+                  00003db8    00000018     rtsv7M4_T_le_v4SPD16_eabi.lib : vsnprintf.c.obj (.text:_outc)
+                  00003dd0    00000018                                   : strcmp.c.obj (.text:strcmp)
+                  00003de8    00000016     lab3_main.obj (.text:EventInitialized)
+                  00003dfe    00000016     driverlib.lib : gpio.obj (.text:GPIOPinTypeGPIOInput)
+                  00003e14    00000016                   : gpio.obj (.text:GPIOPinTypeUART)
+                  00003e2a    00000016     rtsv7M4_T_le_v4SPD16_eabi.lib : strchr.c.obj (.text:strchr)
+                  00003e40    00000014     driverlib.lib : systick.obj (.text:SysTickEnable)
+                  00003e54    00000014                   : systick.obj (.text:SysTickIntEnable)
+                  00003e68    00000014                   : uart.obj (.text:UARTEnable)
+                  00003e7c    00000014     rtsv7M4_T_le_v4SPD16_eabi.lib : strcpy.c.obj (.text:strcpy)
+                  00003e90    00000014                                   : strlen.c.obj (.text:strlen)
+                  00003ea4    00000012                                   : wcslen.c.obj (.text:wcslen)
+                  00003eb6    00000002     --HOLE-- [fill = 0]
+                  00003eb8    00000010     driverlib.lib : systick.obj (.text:SysTickPeriodSet)
+                  00003ec8    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  00003ed6    0000000c     driverlib.lib : gpio.obj (.text:GPIOIntEnable)
+                  00003ee2    0000000c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
+                  00003eee    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  00003efa    0000000a     driverlib.lib : uart.obj (.text:UARTCharGet)
+                  00003f04    0000000a                   : uart.obj (.text:UARTCharPut)
+                  00003f0e    00000002     --HOLE-- [fill = 0]
+                  00003f10    00000008     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.text:__aeabi_errno_addr)
+                  00003f18    00000008                                   : memory.c.obj (.text:malloc)
+                  00003f20    00000006     driverlib.lib : gpio.obj (.text:GPIOIntClear)
+                  00003f26    00000006                   : gpio.obj (.text:GPIOPinRead)
+                  00003f2c    00000006                   : gpio.obj (.text:GPIOPinWrite)
+                  00003f32    00000006                   : sysctl.obj (.text:SysCtlDelay)
+                  00003f38    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  00003f3c    00000004                                   : exit.c.obj (.text:abort:abort)
+
+.const     0    00003f40    00000448     
+                  00003f40    00000101     rtsv7M4_T_le_v4SPD16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  00004041    00000003     --HOLE-- [fill = 0]
+                  00004044    000000d8     driverlib.lib : gpio.obj (.const:g_ppui32GPIOIntMapSnowflake)
+                  0000411c    000000c0                   : gpio.obj (.const:g_ppui32GPIOIntMapBlizzard)
+                  000041dc    0000009c                   : interrupt.obj (.const:g_pui32Regs)
+                  00004278    00000090                   : gpio.obj (.const:g_pui32GPIOBaseAddrs)
+                  00004308    0000006c                   : sysctl.obj (.const:g_pui32Xtals)
+                  00004374    00000014                   : interrupt.obj (.const:g_pui32EnRegs)
+
+.cinit     0    00004388    000000b0     
+                  00004388    0000007a     (.cinit..data.load) [load image, compression = lzss]
+                  00004402    00000002     --HOLE-- [fill = 0]
+                  00004404    0000000c     (__TI_handler_table)
+                  00004410    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00004418    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
+                  00004420    00000018     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.vtable    0    20000000    0000026c     UNINITIALIZED
+                  20000000    0000026c     driverlib.lib : interrupt.obj (.vtable)
+
+.stack     0    20000270    00000800     UNINITIALIZED
+                  20000270    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  20000274    000007fc     --HOLE--
+
+.sysmem    0    20000a70    00000800     UNINITIALIZED
+                  20000a70    00000010     rtsv7M4_T_le_v4SPD16_eabi.lib : memory.c.obj (.sysmem)
+                  20000a80    000007f0     --HOLE--
+
+.bss       0    20001270    00000364     UNINITIALIZED
+                  20001270    00000120     rtsv7M4_T_le_v4SPD16_eabi.lib : trgmsg.c.obj (.bss:_CIOBUF_)
+                  20001390    00000100     Util.lib : event.obj (.bss:bin_head)
+                  20001490    000000a0     (.common:__TI_tmpnams)
+                  20001530    00000054              : uart.obj (.bss:buffer$1)
+                  20001584    00000014     (.common:clock_update_event)
+                  20001598    00000014     (.common:push_button_event)
+                  200015ac    00000010              : event.obj (.bss:bin_head_heap)
+                  200015bc    00000010              : pushbutton.obj (.bss:push_button)
+                  200015cc    00000008     (.common:parmbuf)
+
+.data      0    200015d4    00000204     UNINITIALIZED
+                  200015d4    000000f0     rtsv7M4_T_le_v4SPD16_eabi.lib : defs.c.obj (.data:_ftable)
+                  200016c4    00000078                                   : host_device.c.obj (.data:_device)
+                  2000173c    00000050                                   : host_device.c.obj (.data:_stream)
+                  2000178c    00000010                                   : defs.c.obj (.data)
+                  2000179c    0000000c                                   : exit.c.obj (.data:$O1$$)
+                  200017a8    0000000a     seg7digit.obj (.data:seg7_coding_table)
+                  200017b2    00000002     --HOLE--
+                  200017b4    00000008     rtsv7M4_T_le_v4SPD16_eabi.lib : _lock.c.obj (.data:$O1$$)
+                  200017bc    00000008                                   : memory.c.obj (.data:$O1$$)
+                  200017c4    00000005     Util.lib : event.obj (.data)
+                  200017c9    00000005     lab3_main.obj (.data:seg7)
+                  200017ce    00000002     --HOLE--
+                  200017d0    00000004     Util.lib : pushbutton.obj (.data)
+                  200017d4    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.data)
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    .\
+       tm4c123gh6pm_startup_ccs.obj   12      620       0      
+       seg7raw.obj                    508     0         0      
+       lab3_main.obj                  234     0         45     
+       clockupdate.obj                118     0         0      
+       seg7digit.obj                  104     0         10     
+    +--+------------------------------+-------+---------+---------+
+       Total:                         976     620       55     
+                                                               
+    C:/Users/aadic/Downloads/ECE266_Labs/Util/Debug/Util.lib
+       event.obj                      1136    0         277    
+       pushbutton.obj                 408     0         20     
+       uart.obj                       200     0         84     
+       launchpad.obj                  192     0         0      
+       led.obj                        132     0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         2068    0         381    
+                                                               
+    C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib
+       gpio.obj                       764     552       0      
+       interrupt.obj                  192     176       620    
+       sysctl.obj                     582     108       0      
+       uart.obj                       142     0         0      
+       systick.obj                    84      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1764    836       620    
+                                                               
+    C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
+       _printfi.c.obj                 4851    0         0      
+       memory.c.obj                   672     0         8      
+       fd_add_t2.asm.obj              438     0         0      
+       defs.c.obj                     0       0         416    
+       trgmsg.c.obj                   108     0         288    
+       fd_div_t2.asm.obj              310     0         0      
+       fputs.c.obj                    276     0         0      
+       s_scalbn.c.obj                 272     0         0      
+       fd_cmp_t2.asm.obj              268     0         0      
+       ctype.c.obj                    0       257       0      
+       fd_mul_t2.asm.obj              252     0         0      
+       setvbuf.c.obj                  220     0         0      
+       fflush.c.obj                   200     0         0      
+       host_device.c.obj              0       0         200    
+       memcpy_t2.asm.obj              156     0         0      
+       ull_div_t2.asm.obj             150     0         0      
+       vsnprintf.c.obj                136     0         0      
+       memset_t2.asm.obj              122     0         0      
+       fclose.c.obj                   116     0         0      
+       getdevice.c.obj                116     0         0      
+       hostrename.c.obj               108     0         0      
+       copy_decompress_lzss.c.obj     104     0         0      
+       hostlseek.c.obj                104     0         0      
+       hostopen.c.obj                 96      0         8      
+       fseek.c.obj                    100     0         0      
+       s_frexp.c.obj                  100     0         0      
+       _io_perm.c.obj                 98      0         0      
+       close.c.obj                    92      0         0      
+       exit.c.obj                     76      0         12     
+       hostread.c.obj                 88      0         0      
+       hostwrite.c.obj                88      0         0      
+       _ltoa.c.obj                    84      0         0      
+       atoi.c.obj                     76      0         0      
+       fd_toi_t2.asm.obj              72      0         0      
+       autoinit.c.obj                 68      0         0      
+       hostclose.c.obj                68      0         0      
+       hostunlink.c.obj               68      0         0      
+       strncpy.c.obj                  54      0         0      
+       boot_cortex_m.c.obj            52      0         0      
+       fopen.c.obj                    52      0         0      
+       i_tofd_t2.asm.obj              46      0         0      
+       unlink.c.obj                   44      0         0      
+       lseek.c.obj                    40      0         0      
+       write.c.obj                    40      0         0      
+       memchr.c.obj                   32      0         0      
+       assert.c.obj                   28      0         0      
+       memccpy.c.obj                  28      0         0      
+       s_copysign.c.obj               26      0         0      
+       strcmp.c.obj                   24      0         0      
+       strchr.c.obj                   22      0         0      
+       strcpy.c.obj                   20      0         0      
+       strlen.c.obj                   20      0         0      
+       wcslen.c.obj                   18      0         0      
+       copy_decompress_none.c.obj     14      0         0      
+       copy_zero_init.c.obj           12      0         0      
+       errno.c.obj                    8       0         4      
+       _lock.c.obj                    2       0         8      
+       pre_init.c.obj                 4       0         0      
+       div0.asm.obj                   2       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         10741   257       944    
+                                                               
+       Heap:                          0       0         2048   
+       Stack:                         0       0         2048   
+       Linker Generated:              0       174       0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   15549   1887      6096   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00004420 records: 3, size/record: 8, table size: 24
+	.data: load addr=00004388, load size=0000007a bytes, run addr=200015d4, run size=00000204 bytes, compression=lzss
+	.bss: load addr=00004410, load size=00000008 bytes, run addr=20001270, run size=00000364 bytes, compression=zero_init
+	.vtable: load addr=00004418, load size=00000008 bytes, run addr=20000000, run size=0000026c bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00004404 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_zero_init
+	index: 1, handler: __TI_decompress_lzss
+	index: 2, handler: __TI_decompress_none
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                           
+-------   ----                           
+00003f3d  C$$EXIT                        
+000039f3  C$$IO$$                        
+000027a9  CheckPushButton                
+00002e79  ClockUpdate                    
+00000fd5  EventDeschedule                
+00001031  EventExecute                   
+0000107d  EventGetCurrentTime            
+00000ea7  EventInit                      
+00003de9  EventInitialized               
+00000efd  EventSchedule                  
+00000e2b  EventSchedulerInit             
+00003bc7  GPIODirModeSet                 
+00003f21  GPIOIntClear                   
+00003ed7  GPIOIntEnable                  
+00003da1  GPIOIntRegister                
+00003431  GPIOIntTypeSet                 
+00001ab9  GPIOPadConfigSet               
+00003635  GPIOPinConfigure               
+00003f27  GPIOPinRead                    
+00003dff  GPIOPinTypeGPIOInput           
+00003d6d  GPIOPinTypeGPIOOutput          
+00003e15  GPIOPinTypeUART                
+00003f2d  GPIOPinWrite                   
+000037f1  HOSTclose                      
+000030a9  HOSTlseek                      
+00003375  HOSTopen                       
+00003489  HOSTread                       
+0000303d  HOSTrename                     
+00003835  HOSTunlink                     
+000034e1  HOSTwrite                      
+00000cbd  HeapifyDownwards               
+00000d8d  HeapifyUpwards                 
+00003111  IntEnable                      
+00003c99  IntPrioritySet                 
+00003a35  IntRegister                    
+00002971  LaunchPadInit                  
+00002cf5  LedInit                        
+00002d17  LedTurnOnOff                   
+00001989  PushButtonEventRegister        
+00001921  PushButtonInit                 
+000019b3  PushButtonRead                 
+000019a3  PushButtonSetDebouncingDelay   
+00003eef  ResetISR                       
+0000139d  Seg7Init                       
+00001529  Seg7RawUpdate                  
+000031e1  Seg7Update                     
+00001fbd  SysCtlClockGet                 
+000024f5  SysCtlClockSet                 
+00003f33  SysCtlDelay                    
+00003a69  SysCtlPeripheralEnable         
+00003e41  SysTickEnable                  
+00003e55  SysTickIntEnable               
+00003cfd  SysTickIntRegister             
+00003eb9  SysTickPeriodSet               
+00003efb  UARTCharGet                    
+00003f05  UARTCharPut                    
+000037a9  UARTConfigSetExpClk            
+00003cbd  UARTDisable                    
+00003e69  UARTEnable                     
+000028c9  UartGetChar                    
+0000287d  UartInit                       
+000028b7  UartPutChar                    
+000028db  UartPutString                  
+00002945  WaitUs                         
+20001270  __CIOBUF_                      
+20000a70  __STACK_END                    
+00000800  __STACK_SIZE                   
+20000470  __STACK_TOP                    
+00000800  __SYSMEM_SIZE                  
+00004420  __TI_CINIT_Base                
+00004438  __TI_CINIT_Limit               
+00004404  __TI_Handler_Table_Base        
+00004410  __TI_Handler_Table_Limit       
+000038bd  __TI_auto_init_nobinit_nopinit 
+00003a9d  __TI_cleanup                   
+2000179c  __TI_cleanup_ptr               
+00002ee9  __TI_closefile                 
+00003179  __TI_decompress_lzss           
+00003ec9  __TI_decompress_none           
+00003681  __TI_doflush                   
+200017a0  __TI_dtors_ptr                 
+200017a4  __TI_enable_exit_profile_output
+2000178c  __TI_ft_end                    
+0000358f  __TI_ltoa                      
+ffffffff  __TI_pprof_out_hndl            
+0000026d  __TI_printfi                   
+ffffffff  __TI_prof_data_size            
+ffffffff  __TI_prof_data_start           
+00003ad1  __TI_readmsg                   
+00000000  __TI_static_base__             
+20001490  __TI_tmpnams                   
+000039c5  __TI_writemsg                  
+00003311  __TI_wrt_ok                    
+00003ee3  __TI_zero_init                 
+00002be9  __aeabi_cdcmpeq                
+00002be9  __aeabi_cdcmple                
+00002c6f  __aeabi_cdrcmple               
+00003761  __aeabi_d2iz                   
+00001773  __aeabi_dadd                   
+00001d61  __aeabi_ddiv                   
+000023f9  __aeabi_dmul                   
+00001769  __aeabi_dsub                   
+00003f11  __aeabi_errno_addr             
+00003b99  __aeabi_i2d                    
+0000191f  __aeabi_idiv0                  
+0000191f  __aeabi_ldiv0                  
+00002df5  __aeabi_memclr                 
+00002df5  __aeabi_memclr4                
+00002df5  __aeabi_memclr8                
+00002ab7  __aeabi_memcpy                 
+00002ab7  __aeabi_memcpy4                
+00002ab7  __aeabi_memcpy8                
+00002df7  __aeabi_memset                 
+00002df7  __aeabi_memset4                
+00002df7  __aeabi_memset8                
+20001798  __aeabi_stderr                 
+20001790  __aeabi_stdin                  
+20001794  __aeabi_stdout                 
+00002b53  __aeabi_uldivmod               
+ffffffff  __binit__                      
+ffffffff  __c_args__                     
+UNDEFED   __mpu_init                     
+20000270  __stack                        
+20000000  __start___llvm_prf_cnts        
+20000000  __stop___llvm_prf_cnts         
+00003d19  _abort_msg                     
+00003b05  _c_int00_noargs                
+00003f40  _ctypes_                       
+200016c4  _device                        
+200015d4  _ftable                        
+200017b4  _lock                          
+00000cbb  _nop                           
+2000173c  _stream                        
+20000a70  _sys_memory                    
+UNDEFED   _system_post_cinit             
+00003f39  _system_pre_init               
+200017b8  _unlock                        
+00003f3d  abort                          
+000022f9  aligned_alloc                  
+000036cd  atoi                           
+ffffffff  binit                          
+20001584  clock_update_event             
+000033d5  close                          
+00003d87  copysign                       
+00003d87  copysignl                      
+200017d4  errno                          
+00003719  exit                           
+00002d79  fflush                         
+00003b69  finddevice                     
+000020d5  fputs                          
+000025e9  free                           
+00003249  frexp                          
+00003249  frexpl                         
+000032ad  fseek                          
+20000000  g_pfnRAMVectors                
+00000000  g_pfnVectors                   
+00003901  getdevice                      
+000021e9  ldexp                          
+000021e9  ldexpl                         
+00003c49  lseek                          
+000027ff  main                           
+00003f19  malloc                         
+000022f9  memalign                       
+00003d51  memccpy                        
+00003cdd  memchr                         
+00002ab7  memcpy                         
+00002dfd  memset                         
+200015cc  parmbuf                        
+20001598  push_button_event              
+00003bf5  remove                         
+000021e9  scalbn                         
+000021e9  scalbnl                        
+200017c9  seg7                           
+000026cd  setvbuf                        
+00003e2b  strchr                         
+00003dd1  strcmp                         
+00003e7d  strcpy                         
+00003e91  strlen                         
+000039fd  strncpy                        
+00003bf5  unlink                         
+00002907  uprintf                        
+00003945  vsnprintf                      
+00003ea5  wcslen                         
+00003c71  write                          
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                           
+-------   ----                           
+00000000  __TI_static_base__             
+00000000  g_pfnVectors                   
+0000026d  __TI_printfi                   
+00000800  __STACK_SIZE                   
+00000800  __SYSMEM_SIZE                  
+00000cbb  _nop                           
+00000cbd  HeapifyDownwards               
+00000d8d  HeapifyUpwards                 
+00000e2b  EventSchedulerInit             
+00000ea7  EventInit                      
+00000efd  EventSchedule                  
+00000fd5  EventDeschedule                
+00001031  EventExecute                   
+0000107d  EventGetCurrentTime            
+0000139d  Seg7Init                       
+00001529  Seg7RawUpdate                  
+00001769  __aeabi_dsub                   
+00001773  __aeabi_dadd                   
+0000191f  __aeabi_idiv0                  
+0000191f  __aeabi_ldiv0                  
+00001921  PushButtonInit                 
+00001989  PushButtonEventRegister        
+000019a3  PushButtonSetDebouncingDelay   
+000019b3  PushButtonRead                 
+00001ab9  GPIOPadConfigSet               
+00001d61  __aeabi_ddiv                   
+00001fbd  SysCtlClockGet                 
+000020d5  fputs                          
+000021e9  ldexp                          
+000021e9  ldexpl                         
+000021e9  scalbn                         
+000021e9  scalbnl                        
+000022f9  aligned_alloc                  
+000022f9  memalign                       
+000023f9  __aeabi_dmul                   
+000024f5  SysCtlClockSet                 
+000025e9  free                           
+000026cd  setvbuf                        
+000027a9  CheckPushButton                
+000027ff  main                           
+0000287d  UartInit                       
+000028b7  UartPutChar                    
+000028c9  UartGetChar                    
+000028db  UartPutString                  
+00002907  uprintf                        
+00002945  WaitUs                         
+00002971  LaunchPadInit                  
+00002ab7  __aeabi_memcpy                 
+00002ab7  __aeabi_memcpy4                
+00002ab7  __aeabi_memcpy8                
+00002ab7  memcpy                         
+00002b53  __aeabi_uldivmod               
+00002be9  __aeabi_cdcmpeq                
+00002be9  __aeabi_cdcmple                
+00002c6f  __aeabi_cdrcmple               
+00002cf5  LedInit                        
+00002d17  LedTurnOnOff                   
+00002d79  fflush                         
+00002df5  __aeabi_memclr                 
+00002df5  __aeabi_memclr4                
+00002df5  __aeabi_memclr8                
+00002df7  __aeabi_memset                 
+00002df7  __aeabi_memset4                
+00002df7  __aeabi_memset8                
+00002dfd  memset                         
+00002e79  ClockUpdate                    
+00002ee9  __TI_closefile                 
+0000303d  HOSTrename                     
+000030a9  HOSTlseek                      
+00003111  IntEnable                      
+00003179  __TI_decompress_lzss           
+000031e1  Seg7Update                     
+00003249  frexp                          
+00003249  frexpl                         
+000032ad  fseek                          
+00003311  __TI_wrt_ok                    
+00003375  HOSTopen                       
+000033d5  close                          
+00003431  GPIOIntTypeSet                 
+00003489  HOSTread                       
+000034e1  HOSTwrite                      
+0000358f  __TI_ltoa                      
+00003635  GPIOPinConfigure               
+00003681  __TI_doflush                   
+000036cd  atoi                           
+00003719  exit                           
+00003761  __aeabi_d2iz                   
+000037a9  UARTConfigSetExpClk            
+000037f1  HOSTclose                      
+00003835  HOSTunlink                     
+000038bd  __TI_auto_init_nobinit_nopinit 
+00003901  getdevice                      
+00003945  vsnprintf                      
+000039c5  __TI_writemsg                  
+000039f3  C$$IO$$                        
+000039fd  strncpy                        
+00003a35  IntRegister                    
+00003a69  SysCtlPeripheralEnable         
+00003a9d  __TI_cleanup                   
+00003ad1  __TI_readmsg                   
+00003b05  _c_int00_noargs                
+00003b69  finddevice                     
+00003b99  __aeabi_i2d                    
+00003bc7  GPIODirModeSet                 
+00003bf5  remove                         
+00003bf5  unlink                         
+00003c49  lseek                          
+00003c71  write                          
+00003c99  IntPrioritySet                 
+00003cbd  UARTDisable                    
+00003cdd  memchr                         
+00003cfd  SysTickIntRegister             
+00003d19  _abort_msg                     
+00003d51  memccpy                        
+00003d6d  GPIOPinTypeGPIOOutput          
+00003d87  copysign                       
+00003d87  copysignl                      
+00003da1  GPIOIntRegister                
+00003dd1  strcmp                         
+00003de9  EventInitialized               
+00003dff  GPIOPinTypeGPIOInput           
+00003e15  GPIOPinTypeUART                
+00003e2b  strchr                         
+00003e41  SysTickEnable                  
+00003e55  SysTickIntEnable               
+00003e69  UARTEnable                     
+00003e7d  strcpy                         
+00003e91  strlen                         
+00003ea5  wcslen                         
+00003eb9  SysTickPeriodSet               
+00003ec9  __TI_decompress_none           
+00003ed7  GPIOIntEnable                  
+00003ee3  __TI_zero_init                 
+00003eef  ResetISR                       
+00003efb  UARTCharGet                    
+00003f05  UARTCharPut                    
+00003f11  __aeabi_errno_addr             
+00003f19  malloc                         
+00003f21  GPIOIntClear                   
+00003f27  GPIOPinRead                    
+00003f2d  GPIOPinWrite                   
+00003f33  SysCtlDelay                    
+00003f39  _system_pre_init               
+00003f3d  C$$EXIT                        
+00003f3d  abort                          
+00003f40  _ctypes_                       
+00004404  __TI_Handler_Table_Base        
+00004410  __TI_Handler_Table_Limit       
+00004420  __TI_CINIT_Base                
+00004438  __TI_CINIT_Limit               
+20000000  __start___llvm_prf_cnts        
+20000000  __stop___llvm_prf_cnts         
+20000000  g_pfnRAMVectors                
+20000270  __stack                        
+20000470  __STACK_TOP                    
+20000a70  __STACK_END                    
+20000a70  _sys_memory                    
+20001270  __CIOBUF_                      
+20001490  __TI_tmpnams                   
+20001584  clock_update_event             
+20001598  push_button_event              
+200015cc  parmbuf                        
+200015d4  _ftable                        
+200016c4  _device                        
+2000173c  _stream                        
+2000178c  __TI_ft_end                    
+20001790  __aeabi_stdin                  
+20001794  __aeabi_stdout                 
+20001798  __aeabi_stderr                 
+2000179c  __TI_cleanup_ptr               
+200017a0  __TI_dtors_ptr                 
+200017a4  __TI_enable_exit_profile_output
+200017b4  _lock                          
+200017b8  _unlock                        
+200017c9  seg7                           
+200017d4  errno                          
+ffffffff  __TI_pprof_out_hndl            
+ffffffff  __TI_prof_data_size            
+ffffffff  __TI_prof_data_start           
+ffffffff  __binit__                      
+ffffffff  __c_args__                     
+ffffffff  binit                          
+UNDEFED   __mpu_init                     
+UNDEFED   _system_post_cinit             
+
+[184 symbols]
